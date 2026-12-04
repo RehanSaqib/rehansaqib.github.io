@@ -3,96 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PropPulse UK — Rightmove &amp; Zoopla Property Finance Extension</title>
-  <style>
-    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; color: #111827; background: #f9fafb; line-height: 1.6; }
-    header { background: #0f172a; color: #fff; padding: 20px 24px; }
-    .container { max-width: 920px; margin: 0 auto; padding: 0 20px; }
-    .nav { display: flex; justify-content: space-between; align-items: center; }
-    .brand { font-size: 1.25rem; font-weight: 700; }
-    .nav a { color: #cbd5e1; text-decoration: none; margin-left: 18px; font-size: 0.95rem; }
-    .hero { text-align: center; padding: 64px 20px; background: #ffffff; border-bottom: 1px solid #e5e7eb; }
-    .hero h1 { font-size: 2.15rem; margin-bottom: 14px; color: #0f172a; }
-    .hero p { max-width: 650px; margin: 0 auto 28px; color: #4b5563; font-size: 1.08rem; }
-    .btn { display: inline-block; background: #2563eb; color: #fff; padding: 13px 26px; border-radius: 8px; text-decoration: none; font-weight: 600; }
-    .section { padding: 48px 0; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; }
-    .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 22px; }
-    .card h3 { margin-top: 0; color: #0f172a; }
-    .pricing-box { max-width: 420px; margin: 0 auto; background: #fff; border: 2px solid #2563eb; border-radius: 12px; padding: 30px; text-align: center; }
-    .price { font-size: 2.5rem; font-weight: 800; color: #0f172a; margin: 10px 0; }
-    .price span { font-size: 1rem; font-weight: 500; color: #6b7280; }
-    ul { text-align: left; padding-left: 20px; color: #374151; }
-    footer { background: #0f172a; color: #94a3b8; padding: 28px 20px; text-align: center; font-size: 0.9rem; }
-    footer a { color: #e2e8f0; margin: 0 10px; text-decoration: none; }
-  </style>
+  <title>PropPulse UK — UK Property Investment Calculator Chrome Extension</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+  <script>
+    Paddle.Initialize({
+      token: 'live_69a554d1f75e277d3917c01bff1'
+    });
+
+    function openProCheckout(userEmail) {
+      Paddle.Checkout.open({
+        items: [
+          {
+            priceId: 'pri_01m90xaagf5f6smrv79hqghz9m',
+            quantity: 1
+          }
+        ],
+        customer: userEmail ? { email: userEmail } : undefined
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', function () {
+      var params = new URLSearchParams(window.location.search);
+      if (params.get('checkout') === 'pro') {
+        openProCheckout(params.get('email') || '');
+      }
+    });
+  </script>
 </head>
-<body>
-  <header>
-    <div class="container nav">
-      <div class="brand">PropPulse UK</div>
-      <div>
-        <a href="#features">Features</a>
-        <a href="#pricing">Pricing</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased">
+
+  <header class="border-b border-slate-800 bg-slate-950/90 sticky top-0 z-40">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <span class="inline-block w-3 h-3 rounded-full bg-emerald-400"></span>
+        <span class="font-bold text-lg tracking-tight">PropPulse UK</span>
       </div>
+      <nav class="flex items-center gap-6 text-sm text-slate-300">
+        <a href="#features" class="hover:text-white">Features</a>
+        <a href="#pricing" class="hover:text-white">Pricing</a>
+        <button onclick="openProCheckout()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-semibold px-4 py-2 rounded-lg transition cursor-pointer">
+          Upgrade to Pro
+        </button>
+      </nav>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="container">
-      <h1>Instant Property Finance Estimates on Rightmove &amp; Zoopla</h1>
-      <p>PropPulse UK is a local-first Chrome extension that embeds Stamp Duty, ICR, BRRR, mortgage, and rental yield calculators directly onto individual UK property listings.</p>
-      <a href="#pricing" class="btn">Upgrade to PropPulse UK Pro — $6.99/mo</a>
-    </div>
-  </section>
-
-  <section id="features" class="section container">
-    <h2 style="text-align:center; margin-bottom:28px;">Built for UK Property Investors &amp; Buyers</h2>
-    <div class="grid">
-      <div class="card">
-        <h3>Tax, Stamp Duty &amp; ICR</h3>
-        <p>Automatically calculate UK jurisdiction Stamp Duty, Interest Coverage Ratio (ICR), and buy-to-let tax impacts right on each listing.</p>
-      </div>
-      <div class="card">
-        <h3>BRRR &amp; Mortgage Modeling</h3>
-        <p>Evaluate Buy-Refurbish-Refinance-Rent (BRRR) deals, mortgage repayments, and cashflow scenarios without leaving Rightmove or Zoopla.</p>
-      </div>
-      <div class="card">
-        <h3>Property Comparison &amp; CSV Export</h3>
-        <p>Compare shortlisted UK properties side by side and export financial breakdowns locally to CSV in one click.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="pricing" class="section container">
-    <h2 style="text-align:center; margin-bottom:28px;">Simple Monthly Pricing</h2>
-    <div class="pricing-box">
-      <h3>PropPulse UK Pro</h3>
-      <div class="price">$6.99 <span>USD / month</span></div>
-      <p style="color:#4b5563;">Billed monthly. Cancel anytime in one click.</p>
-      <ul>
-        <li>Unlimited Rightmove &amp; Zoopla listing overlays</li>
-        <li>Full BRRR, ICR, Stamp Duty &amp; tax calculators</li>
-        <li>Side-by-side property comparison &amp; CSV export</li>
-        <li>Local-first privacy — calculations run in your browser</li>
-      </ul>
-      <p style="font-size:0.85rem; color:#6b7280; margin-top:18px;">
-        Payments are securely processed by Paddle.com as Merchant of Record.
+  <main>
+    <section class="max-w-5xl mx-auto px-6 py-20 text-center">
+      <span class="inline-block bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+        Chrome Extension for UK Property Investors
+      </span>
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-white max-w-3xl mx-auto leading-tight">
+        Instant Rental Yield, Cash Flow &amp; ROI Calculator for UK Properties
+      </h1>
+      <p class="mt-5 text-slate-400 text-lg max-w-2xl mx-auto">
+        Analyze Buy-to-Let deals directly in your browser. Calculate gross/net rental yield, Stamp Duty (SDLT), mortgage repayments, and monthly cash flow in seconds.
       </p>
-    </div>
-  </section>
+      <div class="mt-8 flex flex-wrap justify-center gap-4">
+        <button onclick="openProCheckout()" class="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold px-7 py-3.5 rounded-xl text-base transition cursor-pointer">
+          Get PropPulse UK Pro — $6.99/mo
+        </button>
+        <a href="#features" class="border border-slate-700 hover:border-slate-500 text-slate-200 font-semibold px-7 py-3.5 rounded-xl text-base transition">
+          Explore Features
+        </a>
+      </div>
+    </section>
 
-  <footer>
-    <div class="container">
-      <p>
-        <a href="terms.html">Terms of Service</a> |
-        <a href="privacy.html">Privacy Policy</a> |
-        <a href="refund.html">Refund Policy</a>
-      </p>
-      <p>&copy; 2026 PropPulse UK — Operated by Muhammad Rehan Saqib. Contact: support@proppulseuk.com</p>
+    <section id="features" class="max-w-5xl mx-auto px-6 py-14 border-t border-slate-800/80">
+      <h2 class="text-2xl font-bold text-center text-white mb-10">Built for Fast UK Deal Analysis</h2>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <h3 class="font-semibold text-lg text-white">Gross &amp; Net Yield</h3>
+          <p class="mt-2 text-sm text-slate-400">
+            Automatically factor in management fees, maintenance reserves, insurance, and void periods for accurate net returns.
+          </p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <h3 class="font-semibold text-lg text-white">UK Stamp Duty &amp; Mortgage</h3>
+          <p class="mt-2 text-sm text-slate-400">
+            Estimate SDLT surcharges, deposit requirements, interest-only or repayment mortgage costs, and true ROI.
+          </p>
+        </div>
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+          <h3 class="font-semibold text-lg text-white">One-Click Browser Workflow</h3>
+          <p class="mt-2 text-sm text-slate-400">
+            Open the calculator side-by-side while browsing UK property listings without switching spreadsheets.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="max-w-5xl mx-auto px-6 py-16 border-t border-slate-800/80">
+      <h2 class="text-3xl font-bold text-center text-white">Simple, Transparent Pricing</h2>
+      <p class="text-center text-slate-400 mt-2">Start free or unlock unlimited deal calculations with Pro.</p>
+
+      <div class="mt-10 grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl p-8 flex flex-col justify-between">
+          <div>
+            <h3 class="text-xl font-bold text-white">Free</h3>
+            <p class="text-slate-400 text-sm mt-1">For basic property checks</p>
+            <div class="mt-5 text-4xl font-extrabold text-white">$0<span class="text-base font-normal text-slate-400">/month</span></div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+              <li>Basic gross rental yield calculation</li>
+              <li>Standard mortgage payment estimator</li>
+              <li>Limited daily calculations</li>
+            </ul>
+          </div>
+          <a href="#features" class="mt-8 block text-center border border-slate-700 hover:border-slate-500 text-slate-200 font-semibold py-3 rounded-xl transition">
+            Included in Extension
+          </a>
+        </div>
+
+        <div class="bg-slate-900 border-2 border-emerald-500 rounded-2xl p-8 flex flex-col justify-between relative">
+          <span class="absolute -top-3 right-6 bg-emerald-500 text-slate-950 text-xs font-bold px-3 py-1 rounded-full">
+            PRO PLAN
+          </span>
+          <div>
+            <h3 class="text-xl font-bold text-white">PropPulse UK Pro</h3>
+            <p class="text-slate-400 text-sm mt-1">Full toolkit for active investors</p>
+            <div class="mt-5 text-4xl font-extrabold text-white">$6.99<span class="text-base font-normal text-slate-400">/month</span></div>
+            <ul class="mt-6 space-y-3 text-sm text-slate-300">
+              <li>Unlimited property calculations</li>
+              <li>Full Net Yield, Cash Flow &amp; ROI breakdown</li>
+              <li>UK Stamp Duty (SDLT) &amp; expense modeling</li>
+              <li>Save &amp; compare multiple property deals</li>
+            </ul>
+          </div>
+          <button onclick="openProCheckout()" class="mt-8 w-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold py-3 rounded-xl transition cursor-pointer">
+            Subscribe Now — $6.99/mo
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-slate-800 py-10 text-sm text-slate-400">
+    <div class="max-w-5xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p>&copy; 2026 PropPulse UK by Muhammad Rehan Saqib. All rights reserved.</p>
+      <div class="flex flex-wrap gap-6">
+        <a href="terms.html" class="hover:text-white">Terms of Service</a>
+        <a href="privacy.html" class="hover:text-white">Privacy Policy</a>
+        <a href="refund.html" class="hover:text-white">Refund Policy</a>
+        <a href="mailto:support@rehansaqib.github.io" class="hover:text-white">Contact</a>
+      </div>
     </div>
   </footer>
+
 </body>
 </html>
